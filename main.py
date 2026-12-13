@@ -67,6 +67,8 @@ def check_legal(reviews):
         assert 1 <= len(text) <= 199, (name, len(text))
         assert text == text.strip() and "\n" not in text, name
         assert text.startswith("★"), name
+        # The star row must be a complete five-star Yelp rating.
+        assert text.count("★") + text.count("☆") == 5, name
         assert len(scores) == 5, name
         assert all(isinstance(s, int) and 0 <= s <= 3 for s in scores), name
     return True
